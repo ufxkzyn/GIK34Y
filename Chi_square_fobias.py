@@ -65,8 +65,9 @@ print(f"\n{results_df['Signifikant'].value_counts().get('✓', 0)} av {len(resul
 # Graf 1 — Chi2 och Cramér's V per fobi
 # ══════════════════════════════════════════════════════════════════════════════
 
-fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+#fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
+"""
 # Cramér's V
 sorted_v = results_df.sort_values("Cramér's V")
 colors   = ["#c0392b" if e == "Stor" else "#e67e22" if e == "Medel" else "#3498db"
@@ -82,21 +83,22 @@ for i, (_, row) in enumerate(sorted_v.iterrows()):
     axes[0].text(row["Cramér's V"] + 0.003, i,
                  f"p={row['p']:.4f} {row['Signifikant']}",
                  va="center", fontsize=8)
-
+"""
+axes = plt.subplots(figsize=(8, 5))[1]
 # Chi2-värde
 sorted_chi = results_df.sort_values("chi2")
-axes[1].barh(sorted_chi["Fobi"], sorted_chi["chi2"],
+axes.barh(sorted_chi["Fobi"], sorted_chi["chi2"],
              color=[COLORS["female"] if p < 0.05 else "gray"
                     for p in sorted_chi["p"]])
-axes[1].set_xlabel("Chi²-värde")
-axes[1].set_title("Chi²-värde per fobi\n(rosa = signifikant p<0.05)")
+axes.set_xlabel("Chi²-value")
+axes.set_title("Chi²-value for each phobia\n(pink = significant p<0.05)")
 
-fig.suptitle("Chi-square: Kön vs Fobier", fontsize=14)
+plt.plot()
 plt.tight_layout()
 plt.savefig("plots/chi_square/phobias_chi2_cramers.png", dpi=150, bbox_inches="tight")
 plt.show(); plt.close()
 
-
+""" 
 # ══════════════════════════════════════════════════════════════════════════════
 # Graf 2 — Svarsfördelning (%) per kön för varje fobi
 # ══════════════════════════════════════════════════════════════════════════════
@@ -164,4 +166,4 @@ plt.tight_layout()
 plt.savefig("plots/chi_square/phobias_contingency.png", dpi=150, bbox_inches="tight")
 plt.show(); plt.close()
 
-print("\nKlart! Grafer sparade i plots/chi_square/")
+print("\nKlart! Grafer sparade i plots/chi_square/") """
